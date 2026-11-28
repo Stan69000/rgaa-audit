@@ -23,6 +23,7 @@ Checklist à suivre pour chaque release afin de garder repo + site synchronisés
 ## Publication
 
 - [ ] Ajouter une entrée datée dans `CHANGELOG.md`.
+- [ ] CLI npm : pousser un tag `vX.Y.Z` identique à la version de `cli/package.json`. La CI prépare la version (`npm stage publish`), puis l'approuver avec la 2FA sur https://www.npmjs.com/settings/stanmonkey/staged-packages : rien n'est publié avant.
 - [ ] Si `extension/` a changé : incrémenter `version` dans `extension/manifest.json`, lancer `npm run package:extension` (ou récupérer l'artefact CI) et téléverser le zip sur le Chrome Web Store.
 - [ ] Relire les pages `docs/index.html` et `docs/criteres.html` en local.
 - [ ] Déployer GitHub Pages après merge.
