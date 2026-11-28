@@ -4,8 +4,8 @@
   "description": "Pré-audit RGAA 4.1.2 — CLI Playwright avec simulation d’actions humaines",
   "main": "src/audit.js",
   "bin": {
-    "rgaa-audit": "./bin/rgaa-audit.js",
-    "rgaa-fill-grid": "./bin/rgaa-fill-grid.js"
+    "rgaa-audit": "bin/rgaa-audit.js",
+    "rgaa-fill-grid": "bin/rgaa-fill-grid.js"
   },
   "scripts": {
     "test": "node --test tests/*.test.js ../extension/tests/*.test.js",
@@ -36,12 +36,16 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Stan69000/rgaa-audit.git"
+    "url": "git+https://github.com/Stan69000/rgaa-audit.git"
   },
   "files": [
     "bin/",
     "src/",
     "vendor/",
     "README.md"
-  ]
+  ],
+  "homepage": "https://github.com/Stan69000/rgaa-audit#readme",
+  "bugs": {
+    "url": "https://github.com/Stan69000/rgaa-audit/issues"
+  }
 }
