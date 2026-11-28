@@ -1,6 +1,6 @@
 {
   "name": "@rgaa-audit/cli",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Pré-audit RGAA 4.1.2 — CLI Playwright avec simulation d’actions humaines",
   "main": "src/audit.js",
   "bin": {

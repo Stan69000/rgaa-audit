@@ -2,8 +2,11 @@
 
 Toutes les évolutions notables du projet sont documentées ici.
 
-## Non publié
+## 0.4.1 — CLI publiée sur npm
 
+- **CLI disponible sur npm** : `npm install -g @rgaa-audit/cli`, puis les commandes `rgaa-audit` et `rgaa-fill-grid`. Le paquet a son propre README et la licence MIT.
+- **Publication sans jeton** : la CI publie par trusted publishing (OIDC) et en deux temps. Une version n’est publique qu’après approbation d’un mainteneur avec sa double authentification. L’attestation de provenance est jointe automatiquement.
+- CLI : les entrées `bin` ne commencent plus par `./`. npm 11 les retirait du paquet, qui aurait été publié sans commandes.
 - **Site : polices hébergées sur le site** (Geist, Geist Mono, Instrument Serif, licence SIL OFL) au lieu de Google Fonts. Plus aucune requête vers un tiers : l’adresse IP des visiteurs n’est plus transmise à Google, et la politique de sécurité du contenu (CSP) n’autorise plus que le site lui-même.
 - **Site : image de partage en PNG 1200×630** (Facebook, LinkedIn et X n’affichent pas d’image SVG), avec dimensions et type déclarés. Version corrigée en RGAA 4.1.2 sur l’image.
 - **Site : favicon** (plus d’erreur 404) et respect du réglage « réduire les animations » du système.
