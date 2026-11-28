@@ -3,6 +3,9 @@ name: RGAA Audit CI
 on:
   push:
     branches: [main, dev]
+    # Sans ce filtre, un push de tag ne declenche pas le workflow
+    # et le job `publish` ne peut jamais s'executer.
+    tags: ['v*']
   pull_request:
     branches: [main, dev]
   workflow_dispatch:
@@ -285,35 +288,54 @@ jobs:
             cli/audit-screenshots/
           retention-days: 30
 
+  # Publication par trusted publishing npm (OIDC) : aucun jeton npm stocke.
+  # Prerequis cote npmjs.com : paquet deja publie une premiere fois, puis
+  # trusted publisher declare pour Stan69000/rgaa-audit, workflow `ci.yml`.
   publish:
     name: Publish npm
     runs-on: ubuntu-latest
     needs: [lint, test-rules]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     permissions:
-      contents: write
-      id-token: write
+      contents: write # creation de la release GitHub
+      id-token: write # jeton OIDC echange contre un droit de publication npm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
+      # Pas de `registry-url` : il genererait un .npmrc attendant NODE_AUTH_TOKEN,
+      # inutile avec OIDC. npm vise registry.npmjs.org par defaut.
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-          registry-url: https://registry.npmjs.org
+
+      # Node 22 embarque npm 10 ; le trusted publishing exige npm >= 11.5.1.
+      # Version figee pour une publication reproductible.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@11.21.3
+
+      - name: Check tag matches package version
+        working-directory: cli
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Le tag $TAG ne correspond pas a la version v$VERSION de cli/package.json"
+            exit 1
+          fi
 
       - name: Install dependencies
         working-directory: cli
         run: npm ci
 
+      # Avec le trusted publishing, npm joint automatiquement l'attestation de provenance.
       - name: Publish npm
         working-directory: cli
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Create GitHub release
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
