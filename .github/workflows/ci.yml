@@ -289,8 +289,10 @@ jobs:
           retention-days: 30
 
   # Publication par trusted publishing npm (OIDC) : aucun jeton npm stocke.
-  # Prerequis cote npmjs.com : paquet deja publie une premiere fois, puis
-  # trusted publisher declare pour Stan69000/rgaa-audit, workflow `ci.yml`.
+  # Le trusted publisher (Stan69000/rgaa-audit, workflow `ci.yml`) n'autorise
+  # que `npm stage publish` : la CI prepare la version, puis un mainteneur
+  # l'approuve avec sa 2FA sur npmjs.com (Staged Packages) ou via
+  # `npm stage approve`. Rien n'est public avant cette approbation.
   publish:
     name: Publish npm
     runs-on: ubuntu-latest
@@ -333,9 +335,21 @@ jobs:
         run: npm ci
 
       # Avec le trusted publishing, npm joint automatiquement l'attestation de provenance.
-      - name: Publish npm
+      - name: Stage npm publish
         working-directory: cli
-        run: npm publish --access public
+        run: npm stage publish --access public
+
+      - name: Rappel d'approbation
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          {
+            echo "## Publication npm en attente d'approbation"
+            echo ""
+            echo "La version \`${TAG#v}\` de \`@rgaa-audit/cli\` est preparee mais pas encore publique."
+            echo ""
+            echo "Approuver avec la 2FA : https://www.npmjs.com/settings/stanmonkey/staged-packages"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create GitHub release
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
