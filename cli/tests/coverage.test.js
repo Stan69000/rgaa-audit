@@ -9,7 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { COVERAGE } = require('../scripts/coverage');
-const { buildMarkdown } = require('../scripts/generate-docs');
+const { buildMarkdown, buildCoverageJson } = require('../scripts/generate-docs');
 const { RGAA_CRITERIA } = require('../../extension/shared/rgaa-criteria.js');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -55,4 +55,8 @@ test('tout critère documenté comme contrôlé est réellement référencé dan
 
 test('docs/RGAA-mapping.md est à jour (npm run docs:coverage)', () => {
   assert.equal(read('docs/RGAA-mapping.md'), `${buildMarkdown().markdown}\n`);
+});
+
+test('docs/rgaa-couverture.json est à jour (npm run docs:coverage)', () => {
+  assert.deepEqual(JSON.parse(read('docs/rgaa-couverture.json')), buildCoverageJson());
 });

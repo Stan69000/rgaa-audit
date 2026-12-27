@@ -79,7 +79,7 @@ rgaa-audit/
 │   │   └── reporters/             # JSON / CSV / HTML vulgarisé / grille ODS
 │   ├── scripts/
 │   │   ├── coverage.js            # ★ couverture déclarée, critère par critère
-│   │   └── generate-docs.js       # régénère docs/RGAA-mapping.md et docs/criteres.html
+│   │   └── generate-docs.js       # régénère docs/RGAA-mapping.md et docs/rgaa-couverture.json
 │   └── tests/
 │       ├── fixtures/engine/       # pages « pièges » par thème
 │       └── *.test.js              # tests node:test exécutés dans Chromium

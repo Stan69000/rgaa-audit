@@ -50,4 +50,4 @@ Cette politique de confidentialité peut être mise à jour en cas d'évolution 
 
 Pour toute question :
 
-- https://stan69000.github.io/rgaa-audit/
+- https://lesingedunumerique.fr/outils/rgaa-audit/

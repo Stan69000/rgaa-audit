@@ -1,4 +1,4 @@
-// Régénère docs/RGAA-mapping.md et le détail par thème de docs/criteres.html
+// Régénère docs/RGAA-mapping.md et docs/rgaa-couverture.json
 // à partir de scripts/coverage.js et du référentiel officiel (extension/shared/rgaa-criteria.js).
 'use strict';
 
@@ -70,60 +70,30 @@ function buildMarkdown() {
   return { markdown: lines.join('\n'), counts, total };
 }
 
-const THEME_BLURBS = {
-  1: 'Les images ont-elles une alternative lisible et utile ?',
-  2: 'Les cadres (iframe) sont-ils identifiables ?',
-  3: 'Le texte est-il assez contrasté, l’information pas uniquement portée par la couleur ?',
-  4: 'Vidéos et sons : sous-titres, transcription, audiodescription, contrôle de la lecture.',
-  5: 'Les tableaux de données sont-ils correctement structurés ?',
-  6: 'Les liens ont-ils un intitulé compréhensible ?',
-  7: 'Les composants interactifs sont-ils utilisables au clavier et au lecteur d’écran ?',
-  8: 'Langue, titre, validité du code : les bases du document.',
-  9: 'Titres, zones, listes : la page est-elle structurée ?',
-  10: 'Focus visible, zoom, affichage mobile, contenus masqués.',
-  11: 'Étiquettes, regroupements, erreurs et aide à la saisie.',
-  12: 'Liens d’évitement, ordre de tabulation, pièges clavier.',
-  13: 'Rafraîchissements, documents, animations et mouvements.',
-};
-
-function buildCriteresCards() {
+/** Données de https://lesingedunumerique.fr/outils/rgaa-audit/criteres/, à copier dans src/data/ du site. */
+function buildCoverageJson() {
   const ids = Object.keys(RGAA_CRITERIA);
-  return Object.entries(RGAA_TOPICS).map(([topic, title]) => {
-    const own = ids.filter((id) => id.split('.')[0] === topic);
-    const counts = summarize(own);
-    const badge = counts.auto ? 'auto' : counts.partial ? 'partiel' : 'manuel';
-    const parts = [
-      counts.auto && `${counts.auto} auto`,
-      counts.partial && `${counts.partial} partiel${counts.partial > 1 ? 's' : ''}`,
-      counts.manual && `${counts.manual} manuel${counts.manual > 1 ? 's' : ''}`,
-    ].filter(Boolean).join(' / ');
-    const checked = own.filter((id) => COVERAGE[id].level !== 'manual')
-      .map((id) => `<li>${id} — ${COVERAGE[id].note}</li>`).join('');
-    return `      <article class="card">
-        <div class="card-head"><h2>${topic}. ${title}</h2><span class="badge ${badge}">${parts}</span></div>
-        <p class="meta">${own.length} critère${own.length > 1 ? 's' : ''}</p>
-        <p>${THEME_BLURBS[topic]}</p>
-        ${checked ? `<ul>${checked}</ul>` : '<ul><li>Vérification humaine uniquement.</li></ul>'}
-      </article>`;
-  }).join('\n');
-}
-
-function replaceBetween(file, start, end, content) {
-  const source = fs.readFileSync(file, 'utf8');
-  const a = source.indexOf(start);
-  const b = source.indexOf(end);
-  if (a === -1 || b === -1 || b < a) throw new Error(`Marqueurs ${start} / ${end} introuvables dans ${file}`);
-  fs.writeFileSync(file, `${source.slice(0, a + start.length)}\n${content}\n${source.slice(b)}`);
+  return {
+    version: RGAA_VERSION,
+    compte: summarize(ids),
+    themes: Object.entries(RGAA_TOPICS).map(([topic, titre]) => ({
+      n: Number(topic),
+      titre,
+      criteres: ids.filter((id) => id.split('.')[0] === topic).map((id) => ({
+        id,
+        intitule: RGAA_CRITERIA[id],
+        niveau: COVERAGE[id].level,
+        note: COVERAGE[id].note || null,
+      })),
+    })),
+  };
 }
 
 if (require.main === module) {
   const { markdown, counts, total } = buildMarkdown();
   fs.writeFileSync(path.join(ROOT, 'docs', 'RGAA-mapping.md'), `${markdown}\n`);
-  const criteres = path.join(ROOT, 'docs', 'criteres.html');
-  replaceBetween(criteres, '<!-- couverture:themes:debut -->', '<!-- couverture:themes:fin -->', buildCriteresCards());
-  replaceBetween(criteres, '<!-- couverture:resume:debut -->', '<!-- couverture:resume:fin -->',
-    `      <p><strong>État de couverture actuel (RGAA ${RGAA_VERSION}) :</strong> ${counts.auto} critères automatisés (${pct(counts.auto, total)}), ${counts.partial} partiels (${pct(counts.partial, total)}), ${counts.manual} manuels (${pct(counts.manual, total)}).</p>`);
-  console.log(`docs/RGAA-mapping.md et docs/criteres.html régénérés — auto ${counts.auto}, partiel ${counts.partial}, manuel ${counts.manual} / ${total}`);
+  fs.writeFileSync(path.join(ROOT, 'docs', 'rgaa-couverture.json'), `${JSON.stringify(buildCoverageJson(), null, 1)}\n`);
+  console.log(`docs/RGAA-mapping.md et docs/rgaa-couverture.json régénérés — auto ${counts.auto}, partiel ${counts.partial}, manuel ${counts.manual} / ${total}`);
 }
 
-module.exports = { buildMarkdown, summarize };
+module.exports = { buildMarkdown, buildCoverageJson, summarize };

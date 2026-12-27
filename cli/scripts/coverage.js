@@ -1,6 +1,6 @@
 /**
  * Couverture du référentiel RGAA 4.1.2 par l'outil, critère par critère.
- * Source unique de docs/RGAA-mapping.md et de docs/criteres.html (npm run docs:coverage).
+ * Source unique de docs/RGAA-mapping.md et de docs/rgaa-couverture.json (npm run docs:coverage).
  * Le test tests/coverage.test.js vérifie que ce tableau correspond au code.
  *
  *   auto    : des non-conformités sont détectées de façon fiable (une partie du critère peut rester manuelle)
