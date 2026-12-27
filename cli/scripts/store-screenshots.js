@@ -1,5 +1,5 @@
 // Génère les captures 1280 × 800 de la fiche Chrome Web Store dans cli/store/.
-// La fenêtre de l'extension est rejouée sur le site du projet (docs/index.html), le guide sur
+// La fenêtre de l'extension est rejouée sur le site du projet (lesingedunumerique.fr), le guide sur
 // une page riche en images (par défaut rvaz.fr, site de l'association ; STORE_SITE pour en
 // changer), avec un faux runtime `chrome` qui relaie les appels vers la page, comme dans les tests.
 'use strict';
@@ -15,7 +15,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const EXT = path.join(ROOT, 'extension');
 const OUT = path.join(__dirname, '..', 'store');
 // Adresse publique : elle apparaît dans « Page analysée » sur les captures.
-const SITE = process.env.STORE_POPUP_SITE || 'https://stan69000.github.io/rgaa-audit/';
+const SITE = process.env.STORE_POPUP_SITE || 'https://lesingedunumerique.fr/outils/rgaa-audit/';
 const GUIDE_SITE = process.env.STORE_SITE || 'https://rvaz.fr/';
 const W = 1280;
 const H = 800;

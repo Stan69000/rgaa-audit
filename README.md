@@ -187,9 +187,9 @@ Checklist de synchro docs/release: [docs/RELEASE-DOCS-CHECKLIST.md](docs/RELEASE
 
 ## Site du projet
 
-Documentation publique: [https://stan69000.github.io/rgaa-audit/](https://stan69000.github.io/rgaa-audit/)
-Guide critères vulgarisé: [https://stan69000.github.io/rgaa-audit/criteres.html](https://stan69000.github.io/rgaa-audit/criteres.html)
-Politique de confidentialité (site): [https://stan69000.github.io/rgaa-audit/privacy.html](https://stan69000.github.io/rgaa-audit/privacy.html)
+Documentation publique: [https://lesingedunumerique.fr/outils/rgaa-audit/](https://lesingedunumerique.fr/outils/rgaa-audit/)
+Guide critères vulgarisé: [https://lesingedunumerique.fr/outils/rgaa-audit/criteres/](https://lesingedunumerique.fr/outils/rgaa-audit/criteres/)
+Politique de confidentialité (site): [https://lesingedunumerique.fr/outils/rgaa-audit/confidentialite/](https://lesingedunumerique.fr/outils/rgaa-audit/confidentialite/)
 
 ## Securite automatisee (CI/CD)
 
