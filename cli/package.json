@@ -19,7 +19,7 @@
     "store:screenshots": "node scripts/store-screenshots.js"
   },
   "dependencies": {
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "playwright": "^1.65.1"
   },
   "engines": {
